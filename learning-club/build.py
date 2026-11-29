@@ -31,7 +31,7 @@ import sys
 if len(sys.argv) > 2 and sys.argv[1] == '--studyscoop':
     marker = "window.__CLC_BUILD = '"
     assert t.count(marker) == 1
-    ss = t.replace(marker, "window.__CLC_BACK = { href: '../index.html#skills', label: 'Study Scoop' };\n" + marker)
+    ss = t.replace(marker, "window.__CLC_BACK = { href: '../index.html#skills', section: 'Skill Builders', label: 'Study Scoop', home: '../index.html#week' };\n" + marker)
     pathlib.Path(sys.argv[2]).write_text(ss)
     print('Study Scoop copy', sys.argv[2], len(ss.encode()), 'bytes; build', BUILD)
     sys.exit(0)

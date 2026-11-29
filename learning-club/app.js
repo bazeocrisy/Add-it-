@@ -20,7 +20,16 @@
   var BACK = window.__CLC_BACK && /^\.\.\/[a-z0-9./#-]*$/i.test(window.__CLC_BACK.href || '') ? window.__CLC_BACK : null;
   if (BACK) {
     var topIn = D.querySelector('.top-in'), sp = topIn && topIn.querySelector('.spacer');
-    if (sp) { var bk = D.createElement('a'); bk.className = 'top-btn back-out'; bk.href = BACK.href; bk.textContent = '\u2039 ' + (BACK.label || 'Back'); sp.parentNode.insertBefore(bk, sp.nextSibling); }
+    /* a bar under the header: back to the section that opened the club, and the site's Home */
+    var hdr = D.querySelector('header.top');
+    if (hdr) {
+      var bar = D.createElement('nav'); bar.className = 'out-bar'; bar.setAttribute('aria-label', BACK.label || 'Back');
+      var bk = D.createElement('a'); bk.className = 'out-btn back-out'; bk.href = BACK.href; bk.textContent = '\u2039 ' + (BACK.section || BACK.label || 'Back');
+      bar.appendChild(bk);
+      if (BACK.home && /^\.\.\/[a-z0-9./#-]*$/i.test(BACK.home)) { var hm = D.createElement('a'); hm.className = 'out-btn out-home'; hm.href = BACK.home; hm.textContent = '\uD83C\uDFE0 ' + BACK.label + ' Home'; bar.appendChild(hm); }
+      hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+      var own = D.querySelector('.top-btn[data-act="home"]'); if (own) own.innerHTML = '&#8962; Club Home';
+    }
   } // claude.ai hosted copy: printing and downloads are blocked there
   var app = D.getElementById('app');
 
