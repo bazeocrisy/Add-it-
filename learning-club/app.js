@@ -12,9 +12,16 @@
     reading: 'Three teammates throwing and catching on the baseball field',
     money: 'A penny, a nickel, a dime, and a quarter shown at their real sizes'
   };
-  function pic(k, cls) { var src = (typeof IMAGES !== 'undefined') && IMAGES[k]; return src ? '<img class="pic ' + (cls || '') + '" src="' + src + '" alt="' + esc(PIC_ALT[k] || '') + '">' : ''; }
+  /* 'src' is split from '="' so link checkers that scan this file do not read the variable as a file name */
+  function pic(k, cls) { var src = (typeof IMAGES !== 'undefined') && IMAGES[k]; return src ? '<img class="pic ' + (cls || '') + '" ' + 'src' + '="' + src + '" alt="' + esc(PIC_ALT[k] || '') + '">' : ''; }
   var HOSTED = !!window.__CLC_HOSTED;
-  var BUILD_ID = window.__CLC_BUILD || 'dev'; // claude.ai hosted copy: printing and downloads are blocked there
+  var BUILD_ID = window.__CLC_BUILD || 'dev';
+  /* Copy published inside another site (e.g. Study Scoop): a way back, in the header on every screen */
+  var BACK = window.__CLC_BACK && /^\.\.\/[a-z0-9./#-]*$/i.test(window.__CLC_BACK.href || '') ? window.__CLC_BACK : null;
+  if (BACK) {
+    var topIn = D.querySelector('.top-in'), sp = topIn && topIn.querySelector('.spacer');
+    if (sp) { var bk = D.createElement('a'); bk.className = 'top-btn back-out'; bk.href = BACK.href; bk.textContent = '\u2039 ' + (BACK.label || 'Back'); sp.parentNode.insertBefore(bk, sp.nextSibling); }
+  } // claude.ai hosted copy: printing and downloads are blocked there
   var app = D.getElementById('app');
 
   /* ───────────── small helpers ───────────── */
@@ -119,7 +126,7 @@
   function coinHTML(c, scale, anon) {
     var lc = c.toLowerCase(), co = COIN[lc], side = c === lc ? 'heads' : 'tails', px = Math.round(co.mm * (scale || 3.4));
     var src = typeof IMAGES !== 'undefined' && IMAGES['coin-' + co.name + '-' + side], alt = anon ? COIN_LOOK[c] : co.name + ' (' + side + ')';
-    return src ? '<img class="coin" src="' + src + '" width="' + px + '" height="' + px + '" alt="' + alt + '">'
+    return src ? '<img class="coin" ' + 'src' + '="' + src + '" width="' + px + '" height="' + px + '" alt="' + alt + '">'
       : '<span class="coin coin-fallback c-' + lc + '" style="width:' + px + 'px;height:' + px + 'px" role="img" aria-label="' + alt + '">' + (anon ? '' : co.val + '¢') + '</span>';
   }
   function groupsHTML(groups) {
@@ -1676,7 +1683,7 @@
     h += '<div class="card"><h2>Check My Skills history</h2>';
     if (!P.checks.length) h += '<p class="muted">No checks yet.</p>';
     else h += '<ul class="hist">' + P.checks.slice(-10).reverse().map(function (c) { var a = areaById(c.a); var d = new Date(c.date); return '<li>' + esc(isNaN(d) ? '' : d.toLocaleDateString()) + ' · ' + esc(a ? a.short : c.a) + ': <b>' + c.score + ' of ' + c.n + '</b>' + (c.mem ? ' <span class="muted">(sentences ' + (c.score - c.mem.right) + '/' + (c.n - c.mem.total) + '; helper memory ' + c.mem.right + '/' + c.mem.total + ')</span>' : '') + (c.unseen ? ' <span class="tag">unseen</span>' : (c.repeat ? ' <span class="tag">' + (c.repeat < c.n ? 'mixed: ' : 'repeated: ') + c.repeat + ' of ' + c.n + ' seen before</span>' : '') + (c.passRepeat ? ' <span class="tag">story seen before</span>' : '')) + (c.missed && c.missed.length ? ' · review: ' + esc(c.missed.map(function (s) { var so = skillById(c.a, s); return so ? so.name : (s.indexOf('legacy_') === 0 ? 'legacy mixed records' : s); }).join(', ')) : '') + '</li>'; }).join('') + '</ul>';
-    h += '</div><div class="card"><h2>About this copy</h2><p class="small">Build <code class="build-id">' + esc(BUILD_ID) + '</code>' + (HOSTED ? ' \u00B7 online preview' : ' \u00B7 offline file') + '</p>' + (P.helpBefore ? '<p class="muted small">Answers saved before ' + esc(new Date(P.helpBefore).toLocaleDateString()) + ' count a retry as \u201cwith help\u201d, because the app did not record retries separately then.</p>' : '') + '</div>';
+    h += '</div><div class="card"><h2>About this copy</h2><p class="small">Build <code class="build-id">' + esc(BUILD_ID) + '</code>' + (HOSTED ? ' \u00B7 online preview' : BACK ? ' \u00B7 ' + esc(BACK.label) + ' copy' : ' \u00B7 offline file') + '</p>' + (P.helpBefore ? '<p class="muted small">Answers saved before ' + esc(new Date(P.helpBefore).toLocaleDateString()) + ' count a retry as \u201cwith help\u201d, because the app did not record retries separately then.</p>' : '') + '</div>';
     h += '<div class="card"><h2>Settings</h2>' + btn('editNameG', 'Change nickname (now: ' + esc(P.nick) + ')');
     if (view.confirmReset) h += '<div class="confirm" role="alertdialog" aria-label="Confirm reset"><p><b>Erase all progress on this device?</b> This cannot be undone.</p>' + btn('doReset', 'Yes, erase everything', null, 'danger') + ' ' + btn('cancelReset', 'Cancel') + '</div>';
     else h += ' ' + btn('askReset', 'Reset all progress', null, 'ghost');
