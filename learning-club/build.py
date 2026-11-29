@@ -26,6 +26,15 @@ out = here.parent / 'chriss-learning-club.html'
 out.write_text(t)
 print(out, len(t.encode()), 'bytes; build', BUILD, '; pdf sha256', hashlib.sha256(pdf).hexdigest()[:16])
 
+# Study Scoop copy: the full offline file plus a "‹ Study Scoop" link back to its Skill Builders menu.
+import sys
+if len(sys.argv) > 2 and sys.argv[1] == '--studyscoop':
+    marker = "window.__CLC_BUILD = '"
+    assert t.count(marker) == 1
+    ss = t.replace(marker, "window.__CLC_BACK = { href: '../index.html#skills', section: 'Skill Builders', label: 'Study Scoop', home: '../index.html#week' };\n" + marker)
+    pathlib.Path(sys.argv[2]).write_text(ss)
+    print('Study Scoop copy', sys.argv[2], len(ss.encode()), 'bytes; build', BUILD)
+    sys.exit(0)
 # Hosted (claude.ai artifact) build: page fragment, no PDF bytes, print/download replaced by a note.
 import sys
 if len(sys.argv) > 1:
