@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robot Zookeeper Academy</title>
-<meta name="claude:search" content="A kid-friendly study app for the Sphero RVR+ robot: nine zoo stations teach headings, wait and continue blocks, color and light sensors, infrared, loops, comparators, variables and the Zookeeper challenges. Each station has picture cards, a hands-on robot demo, and a quiz where every question has a question-mark button that explains the answer in detail. Includes a word list, the self-check questions and a mixed review game.">
+<meta name="claude:search" content="A kid-friendly study app for the Sphero RVR+ robot: nine zoo stations teach headings, wait and continue blocks, color and light sensors, infrared, loops, comparators, variables and the Zookeeper challenges. Each station has picture cards, a hands-on robot demo, and a quiz where every question has a question-mark button that explains the answer in detail. Includes a beginner start-here page with a tap-the-parts robot diagram, a block-snapping robot playground with zoo missions, a picture word list, the self-check questions and a mixed review game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -131,6 +131,43 @@ input[type=search]{font-size:18px;min-height:48px;width:100%;max-width:420px;pad
 .gu p,.gu li{max-width:46em}
 .gu li{margin-bottom:8px}
 .confetti{font:800 28px "Baloo 2",sans-serif;color:var(--coral)}
+.fig{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:700px){.fig{grid-template-columns:minmax(0,1fr)}}
+.pic{background:var(--floor);border:3px solid var(--line);border-radius:20px;padding:10px}
+.pic svg{display:block;width:100%;height:auto}
+.pic text,.parts text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink)}
+.word .pic{margin-top:8px;padding:6px}
+.word .pic svg{max-height:150px}
+.startband{background:var(--tealbg);color:#fff}
+.startband .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.startband h2{font-size:clamp(26px,4vw,36px)}
+.startband p{margin:6px 0 0;max-width:36em;color:#d8efec}
+.startband .btn{background:var(--gold);border-color:var(--gold);color:#2a1a05}
+.parts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.parts{grid-template-columns:minmax(0,1fr)}}
+.hot{cursor:pointer}
+.hot circle{fill:var(--coral);stroke:#fff;stroke-width:3}
+.hot text{fill:#fff!important;font-size:18px}
+.hot.sel circle{fill:var(--teal)}
+.hot:focus{outline:none}.hot:focus-visible circle{stroke:var(--ink);stroke-width:5}
+.partlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.partlist button{min-height:44px;padding:4px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px}
+.partlist button.on{border-color:var(--teal);background:var(--teal);color:light-dark(#fff,#08282a)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps .card{padding:16px}
+.steps h3{font-size:24px;margin:10px 0 6px}
+.steps .n{display:inline-block;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;font:800 22px/40px "Baloo 2",sans-serif;text-align:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.palette button{min-height:46px;border:0;color:#fff;font-weight:800;padding:6px 14px;border-radius:10px 10px 10px 4px;box-shadow:0 3px 0 #0004}
+.palette button:disabled{opacity:.35}
+.pb-move{background:#3f6fd8}.pb-ctl{background:#c98d0c}.pb-light{background:#8a4bd6}.pb-sound{background:#d6487a}.pb-wait{background:#2f8f8a}
+.prow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:#fff;font-weight:800;padding:6px 8px 6px 12px;border-radius:10px 10px 10px 4px;margin:6px 0;box-shadow:0 3px 0 #0004}
+.prow select{font:inherit;font-size:16px;min-height:38px;border-radius:8px;border:0;padding:2px 6px;background:#fff;color:#1d1a16}
+.prow .x{margin-left:auto;min-width:38px;min-height:38px;border-radius:8px;border:0;background:#0003;color:#fff;font-weight:800}
+.inner{margin-left:22px;padding-left:10px;border-left:6px solid #c98d0c;min-height:30px}
+.inner.target{background:light-dark(#fff3cc,#2e3a20);border-radius:0 10px 10px 0}
+.empty{color:var(--soft);font-style:italic;padding:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -140,6 +177,33 @@ input[type=search]{font-size:18px;min-height:48px;width:100%;max-width:420px;pad
 <script>
 {
 /* ======================= CONTENT ======================= */
+const SIDE=`<rect x="0" y="40" width="176" height="36" rx="18" fill="#17191d"/><g fill="#2e3238"><circle cx="24" cy="58" r="12"/><circle cx="62" cy="58" r="12"/><circle cx="100" cy="58" r="12"/><circle cx="138" cy="58" r="12"/><circle cx="160" cy="58" r="10"/></g><path d="M14 40 Q14 6 50 4 H140 Q170 6 172 40Z" fill="#3b4048"/><path d="M30 30 Q34 12 54 12 H136 Q156 14 158 30Z" fill="#4c535d"/><rect x="156" y="20" width="16" height="10" rx="4" fill="#38c6f4"/><rect x="8" y="22" width="12" height="8" rx="3" fill="#ff4f4f"/>`;
+const TOP=`<g><rect x="-14" y="-17" width="7" height="34" rx="3" fill="#15171b"/><rect x="7" y="-17" width="7" height="34" rx="3" fill="#15171b"/><rect x="-9" y="-16" width="18" height="32" rx="5" fill="#3b4048"/><rect x="-9" y="-16" width="18" height="6" rx="3" fill="#38c6f4"/><path d="M0 -5 l5 8 h-10z" fill="#f2b134"/></g>`;
+const svg=(vb,label,body)=>`<svg viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`;
+const BLK=(x,y,w,c,t)=>`<rect x="${x}" y="${y}" width="${w}" height="22" rx="5" fill="${c}"/><text x="${x+8}" y="${y+15}" font-size="12" style="fill:#fff">${t}</text>`;
+const PICS={
+side:()=>svg("0 0 320 170","RVR+ robot seen from the side, with its front on the right",`<ellipse cx="160" cy="150" rx="100" ry="9" fill="rgba(0,0,0,.15)"/><g transform="translate(72 66)">${SIDE}</g><path d="M246 92 h50 m-10 -8 l10 8 l-10 8" stroke="var(--coral)" stroke-width="5" fill="none" stroke-linecap="round"/><text x="270" y="78" text-anchor="middle" font-size="15">front</text><text x="160" y="40" text-anchor="middle" font-size="18">RVR+ (say "rover plus")</text>`),
+compass:()=>svg("-34 0 368 280","Headings around the robot: 0 degrees forward, 90 right, 180 backward, 270 left, and diagonals in between",`<circle cx="150" cy="140" r="96" fill="none" stroke="var(--line)" stroke-width="5"/>${[[0,"0° forward"],[90,"90° right"],[180,"180° back"],[270,"270° left"],[45,"45°"],[135,"135°"],[225,"225°"],[315,"315°"]].map(([h,t])=>{const r=h*Math.PI/180,b=h%90==0,x=150+Math.sin(r)*(b?84:74),y=140-Math.cos(r)*(b?84:74),tx=150+Math.sin(r)*122,ty=140-Math.cos(r)*122+5;return `<line x1="150" y1="140" x2="${x}" y2="${y}" stroke="${b?"var(--coral)":"var(--teal)"}" stroke-width="${b?6:3}" stroke-linecap="round"/><text x="${tx}" y="${ty}" text-anchor="middle" font-size="${b?16:13}">${t}</text>`}).join("")}<g transform="translate(150 140) scale(1.5)">${TOP}</g>`),
+tablet:()=>svg("0 0 330 230","A tablet running the Sphero Edu app: colored blocks on the left get dragged into a stack on the right, then you press the start button",`<rect x="8" y="8" width="314" height="214" rx="18" fill="#22262c"/><rect x="22" y="22" width="286" height="186" rx="8" fill="var(--floor)"/><rect x="22" y="22" width="84" height="186" fill="var(--line)"/>${BLK(30,34,68,"#3f6fd8","roll")}${BLK(30,62,68,"#c98d0c","loop")}${BLK(30,90,68,"#8a4bd6","lights")}${BLK(30,118,68,"#d6487a","sound")}${BLK(30,146,68,"#2f8f8a","delay")}<text x="64" y="196" text-anchor="middle" font-size="12">block menu</text><path d="M102 74 C140 74 140 74 160 74" stroke="var(--coral)" stroke-width="3" stroke-dasharray="5 4" fill="none"/><text x="132" y="66" text-anchor="middle" font-size="11">drag</text>${BLK(166,36,120,"#e0882a","on start program")}${BLK(166,62,120,"#3f6fd8","roll 0° 100 cm")}${BLK(166,88,120,"#8a4bd6","lights blue")}${BLK(166,114,120,"#d6487a","sound: elephant")}<text x="226" y="156" text-anchor="middle" font-size="12">your program</text><circle cx="276" cy="182" r="18" fill="#2fa65a"/><path d="M270 172 l14 10 l-14 10z" fill="#fff"/><text x="232" y="187" text-anchor="middle" font-size="12">Start</text>`),
+bt:()=>svg("0 0 330 170","The tablet sends the program to the robot through the air using Bluetooth",`<rect x="10" y="30" width="96" height="120" rx="12" fill="#22262c"/><rect x="18" y="40" width="80" height="100" rx="5" fill="var(--floor)"/>${BLK(24,50,68,"#e0882a","start")}${BLK(24,76,68,"#3f6fd8","roll")}${BLK(24,102,68,"#8a4bd6","lights")}${[0,1,2].map(i=>`<path d="M${130+i*18} ${70-i*6} q12 ${20+i*6} 0 ${40+i*12}" stroke="var(--teal)" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("")}<text x="150" y="160" text-anchor="middle" font-size="13">Bluetooth</text><g transform="translate(196 70) scale(.7)">${SIDE}</g>`),
+color:()=>svg("0 0 320 210","The color sensor under the robot shines light down onto a red tile and reads the color that bounces back",`<g transform="translate(72 30)">${SIDE}</g><rect x="60" y="160" width="200" height="22" rx="4" fill="#e0402a"/><rect x="146" y="104" width="24" height="8" rx="3" fill="#f2c22e"/><path d="M152 114 L140 158 M164 114 L176 158" stroke="#f2c22e" stroke-width="4"/><path d="M190 156 L204 118 m-8 2 l8 -2 l2 8" stroke="#e0402a" stroke-width="4" fill="none"/><text x="70" y="140" text-anchor="middle" font-size="13">light shines</text><text x="70" y="154" text-anchor="middle" font-size="13">down</text><text x="262" y="132" text-anchor="middle" font-size="13">red bounces</text><text x="262" y="146" text-anchor="middle" font-size="13">back up</text><text x="160" y="202" text-anchor="middle" font-size="13">color sensor (underneath)</text>`),
+ir:()=>svg("0 0 330 160","Two robots seen from above. The leader sends an invisible infrared signal, and the follower drives toward it",`<g transform="translate(60 80) rotate(90) scale(1.6)">${TOP}</g><g transform="translate(270 80) rotate(-90) scale(1.6)">${TOP}</g>${[-22,0,22].map(d=>`<line x1="244" y1="80" x2="92" y2="${80+d}" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7 6"/>`).join("")}<text x="60" y="134" text-anchor="middle" font-size="14">follower</text><text x="270" y="134" text-anchor="middle" font-size="14">leader</text><text x="166" y="40" text-anchor="middle" font-size="14">invisible IR, channel 1</text>`),
+irbox:()=>svg("0 0 330 160","A box between the two robots blocks the infrared signal",`<g transform="translate(60 80) rotate(90) scale(1.6)">${TOP}</g><g transform="translate(270 80) rotate(-90) scale(1.6)">${TOP}</g>${[-22,0,22].map(d=>`<line x1="244" y1="80" x2="196" y2="${80+d*.4}" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7 6"/>`).join("")}<rect x="150" y="40" width="44" height="80" rx="5" fill="#b5793a" stroke="#6b4218" stroke-width="3"/><text x="172" y="140" text-anchor="middle" font-size="14">box blocks it!</text><text x="60" y="134" text-anchor="middle" font-size="14">no signal</text>`),
+sync:()=>svg("0 0 330 190","Two timelines. With wait, talking happens first and then driving. With continue, talking and driving happen at the same time",`<text x="10" y="28" font-size="15">WAIT</text><rect x="70" y="14" width="110" height="24" rx="6" fill="#d6487a"/><text x="80" y="31" font-size="12" style="fill:#fff">talk</text><rect x="184" y="14" width="120" height="24" rx="6" fill="#3f6fd8"/><text x="194" y="31" font-size="12" style="fill:#fff">drive</text><text x="10" y="102" font-size="15">CONTINUE</text><rect x="100" y="78" width="110" height="24" rx="6" fill="#d6487a"/><text x="110" y="95" font-size="12" style="fill:#fff">talk</text><rect x="100" y="108" width="120" height="24" rx="6" fill="#3f6fd8"/><text x="110" y="125" font-size="12" style="fill:#fff">drive</text><path d="M70 170 H310 m-10 -7 l10 7 l-10 7" stroke="var(--ink)" stroke-width="3" fill="none"/><text x="190" y="160" text-anchor="middle" font-size="13">time</text>`),
+loop:()=>svg("0 0 300 200","A loop block wraps two blocks and sends the program back to the top 4 times",`<rect x="60" y="30" width="180" height="26" rx="6" fill="#c98d0c"/><text x="72" y="48" font-size="14" style="fill:#2a1a05">loop 4 times</text><rect x="60" y="56" width="14" height="96" fill="#c98d0c"/>${BLK(80,66,150,"#3f6fd8","drive forward 70 cm")}${BLK(80,98,150,"#3f6fd8","spin 90°")}<rect x="60" y="140" width="100" height="14" rx="5" fill="#c98d0c"/><path d="M248 118 C290 118 290 44 248 44 m8 -8 l-8 8 l8 8" stroke="var(--coral)" stroke-width="4" fill="none"/><text x="270" y="170" text-anchor="middle" font-size="13">again!</text>${[0,1,2,3].map(i=>`<circle cx="${92+i*30}" cy="182" r="9" fill="var(--coral)"/><text x="${92+i*30}" y="187" text-anchor="middle" font-size="12" style="fill:#fff">${i+1}</text>`).join("")}`),
+compare:()=>svg("0 0 300 180","Comparing numbers: 9 is greater than 2 is true, 3 equals 5 is false",`<text x="20" y="60" font-size="44" style="font-family:'Baloo 2',sans-serif">9 &gt; 2</text><rect x="180" y="28" width="96" height="40" rx="20" fill="var(--good)"/><text x="228" y="55" text-anchor="middle" font-size="20" style="fill:#fff">true</text><text x="20" y="140" font-size="44" style="font-family:'Baloo 2',sans-serif">3 == 5</text><rect x="180" y="108" width="96" height="40" rx="20" fill="var(--bad)"/><text x="228" y="135" text-anchor="middle" font-size="20" style="fill:#fff">false</text>`),
+lux:()=>svg("0 0 330 170","A brightness scale from a dark cave with low lux to a sunny day with high lux",`<defs><linearGradient id="lxg"><stop offset="0" stop-color="#1b1a22"/><stop offset="1" stop-color="#ffe680"/></linearGradient></defs><rect x="14" y="60" width="302" height="40" rx="20" fill="url(#lxg)"/><path d="M14 150 Q40 110 70 150Z" fill="#3a2e24"/><circle cx="300" cy="34" r="20" fill="#f2c22e"/><text x="40" y="128" text-anchor="middle" font-size="13">cave</text><text x="40" y="50" text-anchor="middle" font-size="13">5 lux</text><text x="165" y="50" text-anchor="middle" font-size="13">classroom: about 300</text><text x="255" y="128" text-anchor="middle" font-size="13">sunny: 10,000+</text><text x="165" y="160" text-anchor="middle" font-size="14">low number = dark, big number = bright</text>`),
+ifelse:()=>svg("0 0 330 220","A fork in the road. If it is dark, go one way and turn the headlights on. Else, go the other way and turn them off",`<path d="M165 20 L240 70 L165 120 L90 70Z" fill="#c98d0c"/><text x="165" y="66" text-anchor="middle" font-size="14" style="fill:#2a1a05">Is light</text><text x="165" y="84" text-anchor="middle" font-size="14" style="fill:#2a1a05">&lt; 50 lux?</text><path d="M110 96 L60 150 M220 96 L270 150" stroke="var(--ink)" stroke-width="4"/><text x="64" y="118" font-size="14" style="fill:var(--good)">yes (true)</text><text x="230" y="118" font-size="14" style="fill:var(--bad)">no (else)</text><circle cx="60" cy="176" r="22" fill="#fff6a8" stroke="#c98d0c" stroke-width="4"/><text x="60" y="214" text-anchor="middle" font-size="13">lights ON</text><circle cx="270" cy="176" r="22" fill="#777" stroke="#444" stroke-width="4"/><text x="270" y="214" text-anchor="middle" font-size="13">lights OFF</text>`),
+jar:()=>svg("0 0 300 210","A variable is like a jar with a name label. This jar is named Trashcans, holds a number, and has 3 inside",`<rect x="96" y="20" width="108" height="20" rx="6" fill="#8a6a3a"/><path d="M90 44 h120 q10 0 10 14 v118 q0 20 -20 20 h-100 q-20 0 -20 -20 v-118 q0 -14 10 -14z" fill="light-dark(#e6f4f7,#24474a)" stroke="var(--teal)" stroke-width="4"/><rect x="100" y="70" width="100" height="28" rx="5" fill="var(--gold)"/><text x="150" y="90" text-anchor="middle" font-size="15" style="fill:#2a1a05">Trashcans</text><text x="150" y="160" text-anchor="middle" font-size="54" style="font-family:'Baloo 2',sans-serif">3</text><text x="250" y="84" font-size="12">name</text><text x="250" y="150" font-size="12">value</text><text x="20" y="120" font-size="12">type:</text><text x="20" y="136" font-size="12">number</text>`),
+imu:()=>svg("0 0 330 170","The IMU inside the robot feels motion: how fast it moves and sudden bumps",`<g transform="translate(70 50)">${SIDE}</g><rect x="128" y="74" width="40" height="22" rx="4" fill="#2fa65a"/><text x="148" y="90" text-anchor="middle" font-size="11" style="fill:#fff">IMU</text>${[0,1,2].map(i=>`<line x1="${20+i*8}" y1="${70+i*16}" x2="${56}" y2="${70+i*16}" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/>`).join("")}<rect x="268" y="30" width="20" height="110" fill="#9a7b52"/><path d="M256 70 l8 -12 l2 12 l12 -6 l-6 12 l12 4 l-12 6 l4 12 l-12 -6 l-6 10 l-2 -12z" fill="var(--coral)"/><text x="60" y="160" text-anchor="middle" font-size="13">velocity</text><text x="270" y="160" text-anchor="middle" font-size="13">bump = big acceleration</text>`),
+square:()=>svg("0 0 260 230","A square path, 100 centimeters on each side, with a 2 second pause at each corner",`<path d="M60 180 V60 H200 V180 Z" fill="none" stroke="var(--coral)" stroke-width="5" stroke-dasharray="10 7"/>${[[60,60],[200,60],[200,180],[60,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="var(--teal)"/>`).join("")}<text x="42" y="124" text-anchor="end" font-size="13">0°</text><text x="130" y="48" text-anchor="middle" font-size="13">90°</text><text x="214" y="124" font-size="13">180°</text><text x="130" y="204" text-anchor="middle" font-size="13">270°</text><text x="60" y="222" text-anchor="middle" font-size="13">start</text><text x="130" y="124" text-anchor="middle" font-size="13">100 cm sides</text><text x="130" y="142" text-anchor="middle" font-size="13">pause 2 s at dots</text>`),
+star:()=>{const p=[];let x=0,y=0,a=0;for(let i=0;i<5;i++){p.push([x,y]);x+=Math.sin(a*Math.PI/180)*100;y-=Math.cos(a*Math.PI/180)*100;a+=144}const mx=Math.min(...p.map(q=>q[0])),my=Math.min(...p.map(q=>q[1]));const P=p.map(q=>[q[0]-mx+40,q[1]-my+30]);
+ return svg("0 0 200 190","A five-point star path. At each point the robot visits a habitat and spins 144 degrees",`<path d="M${P.map(q=>q.join(" ")).join(" L")}Z" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linejoin="round"/>${P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="var(--teal)"/>`).join("")}<text x="100" y="184" text-anchor="middle" font-size="13">5 habitats, spin 144° each</text>`)},
+events:()=>svg("0 0 300 180","An event block waits like a smoke alarm. When the robot sees red, the blocks inside run",`<rect x="30" y="20" width="200" height="30" rx="14" fill="#e0882a"/><text x="44" y="41" font-size="15" style="fill:#fff">when color is RED…</text>${BLK(50,58,160,"#3f6fd8","stop")}${BLK(50,86,160,"#8a4bd6","lights red")}${BLK(50,114,160,"#d6487a","sound: bell")}<circle cx="260" cy="90" r="26" fill="#e0402a"/><text x="260" y="140" text-anchor="middle" font-size="13">sees red!</text>`)
+};
+const CARDPIC={"Meet RVR+":"side","Heading means which way":"compass","The roll block":"tablet","Two ways to run a block":"sync","The color sensor":"color","On color events":"events","Infrared (IR)":"ir","Line of sight":"irbox","Loop X times":"loop","Comparators":"compare","Ambient light sensor":"lux","If-else: two paths":"ifelse","The IMU":"imu","Variables":"jar","Challenge 1: Square route":"square","Challenge 5: Five habitats":"star","Challenge 9: Trash cans":"jar"};
+const pic=k=>PICS[k]?`<div class="pic">${PICS[k]()}</div>`:"";
+
 const U = [
 {n:1,title:"Moving and turning",lesson:"Blocks Lesson 1",demo:"compass",
 cards:[
@@ -300,6 +364,25 @@ const CHECK = [
 ];
 
 const WORDS = [
+["Sphero","The company that makes the RVR+ robot.","Sphero makes several robots for schools. Your class uses the one called RVR+.","start","side"],
+["RVR+","The robot your class programs. Say it 'rover plus.'","A small, strong robot car on treads, with sensors and lights. RVR+ is a newer version of the RVR robot.","start","side"],
+["Robot","A machine that follows instructions and can sense things around it.","RVR+ follows your blocks, and its sensors notice colors, light and bumps.","start"],
+["Program","A list of instructions for the robot, in order.","Like a recipe: the robot does step 1, then step 2, then step 3.","start"],
+["Code / coding","Code is the instructions. Coding is writing them.","With blocks, you code by snapping pieces together instead of typing.","start"],
+["Block","A puzzle-piece instruction you drag and snap together.","Each block does one job, like 'roll' or 'lights blue.' No typing needed.","start","tablet"],
+["Sphero Edu","The free app kids use to program the robot.","It runs on a tablet, Chromebook or computer. It has the block menu and the Start button.","start","tablet"],
+["Command","One instruction, like 'stop' or 'drive forward.'","Each block is a command.","start"],
+["Sequence","The order the blocks run in: top to bottom.","Swap two blocks and the robot does those things in a different order.","start"],
+["Run","Start the program so the robot follows it.","Press the Start button in the app.","start"],
+["Aim","Set which way is forward before you start.","Whatever way RVR+ faces when you aim becomes heading 0°.","start","compass"],
+["Bluetooth","A wireless signal the app uses to talk to the robot.","Like wireless headphones: no cables needed.","start","bt"],
+["LED","A small, bright light. RVR+ has LED lights you can program.","LED lights can glow in many colors.","start"],
+["Bug","A mistake in a program.","Every coder makes bugs. Finding them is part of the fun.","start"],
+["Debug","Find and fix mistakes in a program.","Run it, watch what happens, change a block, try again.","start"],
+["Lesson","A Sphero Edu activity that teaches one idea.","Your class did Blocks Lessons 1 to 7.","start"],
+["Zookeeper Challenge","A class mission where RVR+ pretends to be a zookeeper.","There are 10 challenges. Each one uses ideas from the lessons.","start","star"],
+["Centimeter (cm)","A small unit of length.","100 cm = 1 meter, about as long as a guitar. Your pinky is about 1 cm wide.","start"],
+
 ["Heading","The direction RVR+ drives, in degrees.","0° forward, 90° right, 180° backward, 270° left. In-between numbers like 315° are diagonals."],
 ["Degrees (°)","How we measure turning. A full circle is 360°.","A quarter turn is 90°, a half turn is 180°."],
 ["Speed","How fast RVR+ goes.","Bigger number = faster. Slower is often more accurate."],
@@ -380,6 +463,8 @@ function render(){
  else if(h==="words")wordsView();
  else if(h==="review")reviewView();
  else if(h==="grown-ups")grownView();
+ else if(h==="start-here"){S.seen=1;save();startView()}
+ else if(h==="playground")playView();
  else homeView();
  scrollTo(0,0);
 }
@@ -418,14 +503,17 @@ function homeView(){
  app.innerHTML=`<section class="band hero"><div class="wrap"><div>
  <h1>Robot Zookeeper Academy</h1>
  <p>Learn to program the Sphero RVR+ robot, one zoo station at a time. Read the cards, try the robot, then take the quiz. Stuck? Tap the <b>?</b> next to any question.</p>
- <div class="row"><button class="btn main" data-go="station-${nextUp()}">Start station ${nextUp()}</button><span class="stars-total">★ ${tot} of 27 stars</span></div>
+ <div class="row"><button class="btn main" data-go="${S.seen?"station-"+nextUp():"start-here"}">${S.seen?"Start station "+nextUp():"Start here"}</button><span class="stars-total">★ ${tot} of 27 stars</span></div>
  </div>${heroArt()}</div></section>
+ <section class="band startband"><div class="wrap"><div><h2>New to robots? Start here.</h2><p>What is RVR+? What are blocks? Tap the parts of the robot and learn the starter words.</p></div>
+ <div class="row"><button class="btn" data-go="start-here">What is all this?</button><button class="btn" data-go="playground">Robot playground</button></div></div></section>
  <section class="band"><div class="wrap"><h2 class="sec">The zoo trail</h2>
  <div class="trail">${U.map(u=>`<button class="stop" data-go="station-${u.n}"><span class="num">${u.n}</span><b>${esc(u.title)}</b><small>${esc(u.lesson)}</small><span class="st" aria-label="${S.stars[u.n]||0} of 3 stars">${starStr(S.stars[u.n]||0)}</span></button>`).join("")}</div>
  <div class="extras">
+ <button class="stop" data-go="playground"><span class="num">▶</span><b>Robot playground</b><small>Snap blocks and drive to the zoo animals</small></button>
  <button class="stop" data-go="self-check"><span class="num">?</span><b>Quick self-check</b><small>The 6 questions from the study guide</small></button>
  <button class="stop" data-go="review"><span class="num">★</span><b>Big review game</b><small>12 mixed questions from every station</small></button>
- <button class="stop" data-go="words"><span class="num">A</span><b>Robot words</b><small>${WORDS.length} words, each with a ?</small></button>
+ <button class="stop" data-go="words"><span class="num">A</span><b>Robot words</b><small>${WORDS.length} words with pictures and a ?</small></button>
  <button class="stop" data-go="grown-ups"><span class="num">i</span><b>For grown-ups</b><small>How to use this, and what the guide leaves out</small></button>
  </div></div></section>`;
 }
@@ -449,9 +537,9 @@ function learn(u,i,done){
  const c=u.cards[i],pane=$("#pane");
  const k=reg([c.h,...c.p,c.tip||""].join(". "));
  pane.innerHTML=`<article class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="dots">${u.cards.map((_,j)=>`<span class="${j<=i?"on":""}"></span>`).join("")}</div>${sayBtn(k)}</div>
- <h3>${esc(c.h)}</h3>${c.p.map(p=>`<p>${esc(p)}</p>`).join("")}
+ ${CARDPIC[c.h]?'<div class="fig"><div>':""}<h3>${esc(c.h)}</h3>${c.p.map(p=>`<p>${esc(p)}</p>`).join("")}
  ${c.blocks?`<div class="blocks" aria-label="Example blocks">${c.blocks.map(blk).join("")}</div>`:""}
- ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}
+ ${c.tip?`<div class="tip">${esc(c.tip)}</div>`:""}${CARDPIC[c.h]?"</div>"+pic(CARDPIC[c.h])+"</div>":""}
  <div class="nav"><button class="btn" id="prev" ${i?"":"disabled"}>← Back</button><span>Card ${i+1} of ${u.cards.length}</span>
  <button class="btn main" id="next">${i<u.cards.length-1?"Next →":"Try it! →"}</button></div></article>`;
  $("#prev").onclick=()=>learn(u,i-1,done);
@@ -518,9 +606,10 @@ function checkView(){
 }
 function wordsView(){
  app.innerHTML=topBar("Robot words")+`<section class="band"><div class="wrap">
- <label for="wq" style="display:block;font-weight:800">Find a word</label><input type="search" id="wq" placeholder="Try: heading">
+ <div class="filters"><button class="btn on" data-f="start">Starter words</button><button class="btn" data-f="all">All words</button></div><label for="wq" style="display:block;font-weight:800">Find a word</label><input type="search" id="wq" placeholder="Try: heading">
  <div class="wlist" id="wl"></div></div></section>`;
- const draw=f=>{$("#wl").innerHTML=WORDS.filter(w=>(w[0]+w[1]).toLowerCase().includes(f)).map((w,i)=>`<div class="word">${qmRow(`<b>${esc(w[0])}</b>`,`<p>${esc(w[2])}</p>${sayBtn(reg(w[0]+". "+w[1]+" "+w[2]))}`,"w"+i)}<p>${esc(w[1])}</p></div>`).join("")||"<p>No word matches. Try another.</p>"};
+ let cat="start";const draw=f=>{$("#wl").innerHTML=WORDS.filter(w=>(cat==="all"||f||w[3]==="start")&&(w[0]+w[1]).toLowerCase().includes(f)).map((w,i)=>wordCard(w,"w"+i)).join("")||"<p>No word matches. Try another.</p>"};
+ app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{cat=b.dataset.f;app.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));draw($("#wq").value.toLowerCase().trim())});
  $("#wq").oninput=e=>draw(e.target.value.toLowerCase().trim());draw("");
 }
 function grownView(){
@@ -541,6 +630,107 @@ function grownView(){
  <h3 style="margin-top:20px">Best practice at home</h3>
  <p>Have her explain an answer back to you in her own words after tapping the ?. Teaching it back is the fastest way to make it stick.</p>
  </div></section>`;
+}
+
+/* ======================= START HERE ======================= */
+const PARTS=[
+["Headlights",484,118,"Lights on the front. Your program can turn them on and change their color, like in the bat cave challenge."],
+["Back lights",122,120,"Red lights on the back, like a car's brake lights. Programs can light them up too."],
+["Treads and wheels",330,248,"Rubber treads, like a little tank. They grip the floor so RVR+ can drive over bumps and carpet."],
+["Color sensor",300,300,"Underneath, looking down at the floor. It shines a light and reads the color that bounces back. Used for 'on color' events."],
+["Light sensor",313,30,"On top. It measures how bright it is around the robot, in lux. Used to tell if the robot is in a dark 'cave.'"],
+["IR sensors",190,92,"Little windows around the robot that send and receive invisible infrared light, so robots can send signals to each other."],
+["IMU (inside)",400,140,"A tiny part inside that feels motion: how fast the robot goes, how it turns, and sudden bumps."],
+["Battery (inside)",236,150,"RVR+ runs on a rechargeable battery. If the robot won't connect or move, check the battery first."]];
+function partsSVG(){return `<svg viewBox="0 0 600 330" role="img" aria-label="Side view of RVR+ with numbered parts to tap"><ellipse cx="300" cy="282" rx="230" ry="12" fill="rgba(0,0,0,.15)"/><g transform="translate(90 60) scale(2.4)">${SIDE}<rect x="82" y="-2" width="22" height="8" rx="3" fill="#9aa3ad"/></g>
+<rect x="370" y="118" width="60" height="34" rx="6" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/><rect x="200" y="122" width="70" height="40" rx="6" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>
+<line x1="300" y1="244" x2="300" y2="280" stroke="var(--coral)" stroke-width="3" stroke-dasharray="5 4"/><path d="M560 150 h30 m-10 -8 l10 8 l-10 8" stroke="var(--coral)" stroke-width="4" fill="none"/><text x="572" y="132" text-anchor="middle" font-size="16">front</text>
+${PARTS.map((p,i)=>`<g class="hot" data-part="${i}" tabindex="0" role="button" aria-label="${p[0]}"><circle cx="${p[1]}" cy="${p[2]}" r="20"/><text x="${p[1]}" y="${p[2]+6}" text-anchor="middle">${i+1}</text></g>`).join("")}</svg>`}
+function startView(){
+ const STEPS=[["Open the app","Kids use the free Sphero Edu app on a tablet, Chromebook or computer.","tablet"],["Connect","The app connects to RVR+ with Bluetooth, a wireless signal. No cables.","bt"],["Snap blocks","Drag blocks from the menu and snap them into a stack. Each block is one instruction.","tablet"],["Aim and start","Point RVR+ the way 'forward' should be (that's aiming), then press Start.","compass"],["Watch and fix","RVR+ does the blocks from top to bottom. Didn't work? That's a bug. Change a block and try again.","square"]];
+ const basics=WORDS.filter(w=>w[3]==="start");
+ app.innerHTML=topBar("Start here: what is all this?")+`<section class="band"><div class="wrap">
+ <div class="card fig"><div><h3>The big idea</h3>
+ <p><b>Sphero</b> is a company that makes robots for schools. <b>RVR+</b> (say "rover plus") is one of their robots: a small, strong robot car.</p>
+ <p>Kids tell RVR+ what to do by building a <b>program</b> out of <b>blocks</b>, like puzzle pieces, in the free <b>Sphero Edu</b> app. Then they press Start and the robot follows the blocks.</p>
+ <p>The robot has <b>sensors</b>, like senses: it can notice colors, brightness, bumps and signals from other robots.</p>${sayBtn(reg("Sphero is a company that makes robots for schools. RVR+, said rover plus, is one of their robots: a small, strong robot car. Kids tell RVR+ what to do by building a program out of blocks, like puzzle pieces, in the free Sphero Edu app. Then they press Start and the robot follows the blocks. The robot has sensors, like senses: it can notice colors, brightness, bumps and signals from other robots."))}</div>${pic("side")}</div>
+ <h2 class="sec" style="margin-top:32px">Meet the robot: tap a number</h2>
+ <div class="parts"><div class="stage" style="background:var(--floor)">${partsSVG()}</div>
+ <div class="card"><h3 id="pn">Tap a number</h3><p id="pd">Each number is a part of RVR+. Tap one to find out what it does.</p><div id="ps"></div><div class="partlist">${PARTS.map((p,i)=>`<button data-part="${i}">${i+1}. ${esc(p[0])}</button>`).join("")}</div>
+ <p style="margin-top:12px;font-size:15px;color:var(--soft)">Where do sounds come from? Speak and sound blocks usually play from the tablet or computer running the app.</p></div></div>
+ <h2 class="sec" style="margin-top:32px">How kids program it</h2>
+ <div class="steps">${STEPS.map((s,i)=>`<div class="card"><span class="n">${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${pic(s[2])}</div>`).join("")}</div>
+ <h2 class="sec" style="margin-top:32px">Starter words</h2>
+ <div class="wlist">${basics.map((w,i)=>wordCard(w,"b"+i)).join("")}</div>
+ <div class="row" style="margin-top:28px"><button class="btn main" data-go="playground">Try the robot playground →</button><button class="btn teal" data-go="station-1">Start station 1 →</button></div>
+ </div></section>`;
+ const pickPart=i=>{const p=PARTS[i];$("#pn").textContent=(i+1)+". "+p[0];$("#pd").textContent=p[3];$("#ps").innerHTML=sayBtn(reg(p[0]+". "+p[3]));
+  app.querySelectorAll("[data-part]").forEach(x=>x.classList.toggle(x.tagName==="BUTTON"?"on":"sel",+x.dataset.part===i))};
+ app.querySelectorAll("[data-part]").forEach(x=>{x.onclick=()=>pickPart(+x.dataset.part);x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickPart(+x.dataset.part)}}});
+}
+function wordCard(w,id){return `<div class="word">${qmRow(`<b>${esc(w[0])}</b>`,`<p>${esc(w[2])}</p>${sayBtn(reg(w[0]+". "+w[1]+" "+w[2]))}`,id)}<p>${esc(w[1])}</p>${w[4]?pic(w[4]):""}</div>`}
+
+/* ======================= PLAYGROUND ======================= */
+const MIS=[
+{name:"Free play",text:"Build anything! Tap blocks to add them, then press Run.",start:[0,40],need:[]},
+{name:"Visit the monkey",text:"The monkey is 100 cm straight ahead. Build a program that drives there.",start:[-50,50],need:[[-50,-50,"monkey"]],hint:"Add a roll block: heading 0°, 100 cm."},
+{name:"Feed the giraffe",text:"The giraffe is ahead and to the right. Go forward 100 cm, then right 100 cm.",start:[-50,50],need:[[50,-50,"giraffe"]],hint:"Two roll blocks: heading 0° then heading 90°."},
+{name:"Panda is behind you",text:"The panda is behind the robot. Which heading drives backward?",start:[0,-50],need:[[0,50,"panda"]],hint:"Backward is heading 180°."},
+{name:"Zoo square",text:"Challenge 1! Visit all 3 animals and come back home: a 100 cm square. Bonus: use a loop.",start:[-50,50],need:[[-50,-50,"monkey"],[50,-50,"giraffe"],[50,50,"lion"]],home:true,hint:"Loop 4 times with 'drive forward 100 cm' and 'spin 90° right' inside. Or use 4 roll blocks: 0°, 90°, 180°, 270°."},
+{name:"Star habitats",text:"Challenge 5! Make a star and end back home.",start:[-50,50],need:[[-50,-50,"1"],[8.8,30.9,"2"],[-86.3,0,"3"],[8.8,-30.9,"4"]],home:true,hint:"Loop 5 times with 'drive forward 100 cm' and 'spin 144° right' inside."}];
+const BDEF={roll:["pb-move","roll",()=>({t:"roll",h:0,d:100})],fwd:["pb-move","drive forward",()=>({t:"fwd",d:100})],spin:["pb-move","spin",()=>({t:"spin",deg:90})],delay:["pb-wait","delay",()=>({t:"delay",s:1})],light:["pb-light","lights",()=>({t:"light",c:"blue"})],sound:["pb-sound","sound",()=>({t:"sound",a:"Elephant"})],loop:["pb-ctl","loop",()=>({t:"loop",n:4,kids:[]})]};
+const OPTS={h:[0,45,90,135,180,225,270,315],d:[25,50,100,150],deg:[90,144,180,-90],s:[0.5,1,2],c:["blue","red","green","orange","purple","off"],a:["Elephant","Monkey","Lion","Bell","Cheer"],n:[2,3,4,5,6]};
+const LBL={h:v=>"heading "+v+"°",d:v=>v+" cm",deg:v=>v<0?(-v)+"° left":v+"° right",s:v=>v+" s",c:v=>v,a:v=>v,n:v=>v+" times"};
+const LEDC={blue:"#38c6f4",red:"#ff4f4f",green:"#3fdc7a",orange:"#ff9a2e",purple:"#b26bff",off:"#555"};
+const NOISE={Elephant:"TOOOOT!",Monkey:"ooh-ooh-ah-ah!",Lion:"ROAR!",Bell:"ding!",Cheer:"Hooray!"};
+function playView(){
+ let P=[],into=null,mi=1,A;
+ app.innerHTML=topBar("Robot playground")+`<section class="band"><div class="wrap">
+ <div class="row" id="mis">${MIS.map((m,i)=>`<button class="btn" data-mi="${i}">${(S.mis||{})[i]?"✓ ":""}${esc(m.name)}</button>`).join("")}</div>
+ <div class="tip" id="mt" style="margin:14px 0"></div>
+ <div class="demo"><div><div id="stg"></div>${status()}</div><div>
+ <h3>Tap a block to add it</h3><div class="palette">${Object.entries(BDEF).map(([k,d])=>`<button class="${d[0]}" data-add="${k}">+ ${d[1]}</button>`).join("")}</div>
+ <div id="dest"></div>
+ <h3>Your program</h3><div class="code"><div class="blk ev" style="display:inline-block">on start program</div><div id="prog"></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn main" id="run">▶ Run</button><button class="btn" id="hint">Hint</button><button class="btn" id="clr">Clear</button></div>
+ <p style="font-size:14px;color:var(--soft)">Playground blocks are simpler versions of the real Sphero Edu blocks.</p></div></div></div></section>`;
+ A=arena($("#stg"));
+ const get=p=>{const a=p.split(".").map(Number);return a.length===1?{arr:P,i:a[0]}:{arr:P[a[0]].kids,i:a[1]}};
+ const sel=(p,k,v)=>`<select data-p="${p}" data-k="${k}" aria-label="${k}">${OPTS[k].map(o=>`<option value="${o}"${o==v?" selected":""}>${LBL[k](o)}</option>`).join("")}</select>`;
+ const row=(it,p)=>{const c=BDEF[it.t][0],x=`<button class="x" data-del="${p}" aria-label="Remove block">✕</button>`;
+  if(it.t==="loop")return `<div class="prow ${c}">loop ${sel(p,"n",it.n)}${x}</div><div class="inner${into===it?" target":""}">${it.kids.length?it.kids.map((k,j)=>row(k,p+"."+j)).join(""):'<div class="empty">Empty. Add blocks inside.</div>'}</div>`;
+  const body={roll:()=>"roll "+sel(p,"h",it.h)+sel(p,"d",it.d),fwd:()=>"drive forward "+sel(p,"d",it.d),spin:()=>"spin "+sel(p,"deg",it.deg),delay:()=>"delay "+sel(p,"s",it.s),light:()=>"lights "+sel(p,"c",it.c),sound:()=>"sound "+sel(p,"a",it.a)}[it.t]();
+  return `<div class="prow ${c}">${body}${x}</div>`};
+ const draw=()=>{$("#prog").innerHTML=P.length?P.map((it,i)=>row(it,""+i)).join(""):'<div class="empty">No blocks yet. Tap a block above.</div>';
+  const lp=P.filter(x=>x.t==="loop").pop();
+  $("#dest").innerHTML=lp?`<div class="row" style="margin-bottom:10px"><span style="font-weight:800">New blocks go:</span><button class="btn${into?" on":""}" id="din">inside the loop</button><button class="btn${into?"":" on"}" id="dout">after the loop</button></div>`:"";
+  if(lp){$("#din").onclick=()=>{into=lp;draw()};$("#dout").onclick=()=>{into=null;draw()}}
+  app.querySelector('[data-add="loop"]').disabled=!!into};
+ const targets=()=>{const m=MIS[mi];A.svg.querySelector(".marks").innerHTML=m.need.map((n,i)=>`<g class="tg" data-i="${i}"><circle cx="${n[0]}" cy="${n[1]}" r="17" fill="var(--gold)" stroke="var(--ink)" stroke-width="2"/><text x="${n[0]}" y="${n[1]+33}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${esc(n[2])}</text></g>`).join("")+(m.home?`<rect x="${m.start[0]-18}" y="${m.start[1]-18}" width="36" height="36" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="5 4"/><text x="${m.start[0]}" y="${m.start[1]+34}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--teal)">home</text>`:"")};
+ const pickMission=i=>{stopAll();mi=i;const m=MIS[i];$("#mt").textContent=m.text;app.querySelectorAll("[data-mi]").forEach(b=>b.classList.toggle("on",+b.dataset.mi===i));A.reset(...m.start,0);targets();$("#st").textContent=""};
+ app.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>pickMission(+b.dataset.mi));
+ app.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const it=BDEF[b.dataset.add][2]();(into?into.kids:P).push(it);if(it.t==="loop")into=it;draw()});
+ $("#prog").onchange=e=>{const s=e.target.closest("select");if(!s)return;const g=get(s.dataset.p),it=g.arr[g.i],v=s.value;it[s.dataset.k]=isNaN(+v)?v:+v};
+ $("#prog").onclick=e=>{const d=e.target.closest("[data-del]");if(!d)return;const g=get(d.dataset.del);const [it]=g.arr.splice(g.i,1);if(it===into)into=null;draw()};
+ $("#clr").onclick=()=>{P=[];into=null;draw();pickMission(mi)};
+ $("#hint").onclick=()=>{$("#st").textContent=MIS[mi].hint||"Free play has no rules. Try a loop with lights and sounds!"};
+ $("#run").onclick=async()=>{stopAll();const my=token,m=MIS[mi],got=new Set();let moves=0;A.reset(...m.start,0);targets();
+  if(!P.length){$("#st").textContent="Add some blocks first!";return}
+  const visit=()=>{moves++;m.need.forEach((n,i)=>{if(Math.hypot(A.x-n[0],A.y-n[1])<20){got.add(i);const t=A.svg.querySelector(`.tg[data-i="${i}"] circle`);t&&t.setAttribute("fill","var(--good)")}})};
+  const ex=async list=>{for(const it of list){if(my!==token)return;
+   if(it.t==="roll"){$("#st").textContent=`roll heading ${it.h}°, ${it.d} cm`;await A.turnTo(it.h,my);await A.fwd(it.d,my);visit()}
+   else if(it.t==="fwd"){$("#st").textContent=`drive forward ${it.d} cm`;await A.fwd(it.d,my);visit()}
+   else if(it.t==="spin"){$("#st").textContent="spin "+LBL.deg(it.deg);await A.turn(it.deg,my,Math.abs(it.deg)*5)}
+   else if(it.t==="delay"){$("#st").textContent=`delay ${it.s} s`;await sleep(it.s*1000,my)}
+   else if(it.t==="light"){A.led(LEDC[it.c]);$("#st").textContent="lights "+it.c;await sleep(300,my)}
+   else if(it.t==="sound"){A.say(it.a+": "+NOISE[it.a]);await sleep(900,my);A.say("")}
+   else if(it.t==="loop"){for(let k=1;k<=it.n;k++){if(my!==token)return;await ex(it.kids)}}}};
+  await ex(P);if(my!==token)return;
+  const home=!m.home||Math.hypot(A.x-m.start[0],A.y-m.start[1])<20;
+  if(!m.need.length){$("#st").textContent="Program finished! Change some blocks and run it again.";return}
+  if(got.size===m.need.length&&home){A.led(LEDC.green);A.say("Mission complete!");$("#st").textContent="You did it! Mission complete.";S.mis=S.mis||{};S.mis[mi]=1;save();app.querySelector(`[data-mi="${mi}"]`).textContent="✓ "+m.name}
+  else $("#st").textContent=got.size<m.need.length?`Reached ${got.size} of ${m.need.length} animal${m.need.length>1?"s":""}. Look at the path, fix a block (debug!), and run again.`:"You visited every animal, but didn't end at home. Add a block to get back!"};
+ draw();pickMission(1);
 }
 
 /* ======================= DEMOS ======================= */
@@ -565,7 +755,7 @@ function arena(host){
  A.turn=async(d,my,ms)=>{const a0=A.a;return tween(ms??Math.abs(d)*4,k=>{A.a=a0+d*k;draw()},my)};
  A.fwd=async(dist,my,spd=90)=>{const x0=A.x,y0=A.y,r=A.a*Math.PI/180,dx=Math.sin(r)*dist,dy=-Math.cos(r)*dist;A.pts.push([x0,y0]);const i=A.pts.length;
   return tween(Math.abs(dist)/spd*1000,k=>{A.x=x0+dx*k;A.y=y0+dy*k;A.pts[i]=[A.x,A.y];trail.setAttribute("points",A.pts.map(p=>p.join(",")).join(" "));draw()},my)};
- A.reset();return A;
+ A.svg=svg;A.reset();return A;
 }
 // figure out start so a heading program is centered
 function centerStart(prog){let x=0,y=0,a=0,xs=[0],ys=[0];for(const c of prog){if(c.h!=null)a=c.h;if(c.turn)a+=c.turn;if(c.d){const r=a*Math.PI/180;x+=Math.sin(r)*c.d;y-=Math.cos(r)*c.d;xs.push(x);ys.push(y)}}
