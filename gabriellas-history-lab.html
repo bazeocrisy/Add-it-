@@ -328,7 +328,7 @@ footer summary{color:var(--gold)}
         <li>Progress saves in this browser only (local storage). The written answers are not auto-graded; Gabriella compares them with a model answer and checklist.</li>
       </ul>
     </details>
-    <div><span id="saveNote"></span> <button class="linkbtn" data-act="reset">Clear all progress…</button></div>
+    <div><a id="homeLink" href="../" hidden style="color:var(--gold);font-weight:700;margin-right:14px">← Back to NumberNova</a><span id="saveNote"></span> <button class="linkbtn" data-act="reset">Clear all progress…</button></div>
   </div>
 </footer>
 <div id="modal"></div>
@@ -1253,6 +1253,7 @@ function act(a, el){
 function alertBox(msg){ ask('One more thing', msg, 'OK', 'Close', ()=>{}); }
 
 addEventListener('pagehide', save); addEventListener('beforeunload', save);
+if (/\/Gabriellas-Math-Lab\//i.test(location.pathname)) document.getElementById('homeLink').hidden = false;
 countdown(); saveNote(); render();
 }
 </script>
